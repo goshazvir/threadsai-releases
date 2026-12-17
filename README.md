@@ -1,74 +1,74 @@
-# ThreadPilot — релизы клиента
+# ThreadPilot client releases
 
-Здесь публикуются готовые к установке версии ThreadPilot. Каждая собирается
-автоматически, проверяется на утечки и подписывается — вручную сюда ничего
-не выкладывается.
+Install-ready versions of ThreadPilot are published here. Each one is built
+automatically, checked for leaks and signed. Nothing is uploaded here by hand.
 
-## Установка
+## Install
 
-Одной командой в Терминале (macOS):
+One command in Terminal (macOS):
 
 ```bash
 bash <(curl -fsSL https://threadpilot-self.vercel.app/install.sh)
 ```
 
-Перед запуском скачайте файл настроек `threadsai.env` — в панели ThreadPilot:
-**Настройки → Подключение → «Скачать threadsai.env»**. Установщик ищет его в
-папке «Загрузки»; если файл лежит в другом месте, передайте путь:
+Before you run it, download the settings file `threadsai.env` from the
+ThreadPilot dashboard: **Settings → Connection → "Download threadsai.env"**.
+The installer looks for it in your Downloads folder; if the file is somewhere
+else, pass the path:
 
 ```bash
-bash <(curl -fsSL https://threadpilot-self.vercel.app/install.sh) /путь/к/threadsai.env
+bash <(curl -fsSL https://threadpilot-self.vercel.app/install.sh) /path/to/threadsai.env
 ```
 
-Установщик сам скачает свежий релиз отсюда, проверит подпись и настроит
-запуск. Ни Git, ни доступ к нашему репозиторию для этого не нужны.
+The installer downloads the latest release from this repository, verifies the
+signature and sets up the launch. You need neither Git nor access to our
+source repository.
 
-## Почему этот репозиторий публичный
+## Why this repository is public
 
-Чтобы установка работала до того, как у человека появится учётная запись:
-установщик скачивает архив раньше любой авторизации. Приватный репозиторий
-означал бы раздачу токена доступа всем подряд — то есть ту же публичность,
-только с лишним шагом и риском утечки токена.
+So that the install works before a person has an account: the installer
+downloads the archive before any sign-in. A private repository would mean
+handing an access token to everyone, which is the same as public, with an
+extra step and the risk of a leaked token.
 
-В архиве нет ничего, чего не было бы на компьютере каждого пользователя:
-расширение для браузера и локальная служба запуска. Серверный код, тексты
-запросов к модели и ключи остаются на сервере и в архив не попадают —
-это проверяется автоматически при каждой сборке, и сборка падает, если
-в архив попало лишнее.
+The archive holds nothing that is not already on every user's computer: the
+browser extension and the local launch service. Server code, the prompts sent
+to the model and the keys stay on the server and never reach the archive.
+Every build checks this automatically and fails if anything extra got in.
 
-## Проверка подлинности
+## Verifying a release
 
-Установщик проверяет подпись сам и откажется ставить изменённый архив.
-Проверить вручную:
+The installer verifies the signature itself and refuses to install a modified
+archive. To check by hand:
 
 ```bash
-minisign -Vm threadsai-client-<версия>.zip \
-         -x threadsai-client-<версия>.zip.minisig \
+minisign -Vm threadsai-client-<version>.zip \
+         -x threadsai-client-<version>.zip.minisig \
          -P RWTbdwMhi7xU79V3VYUj5uFbS1GdTaEyl7BvEkt2OvfN6Jj/LaPrvp+B
 ```
 
-Ответ `Signature and comment signature verified` означает, что архив собран
-нами и с тех пор не менялся. Любой другой ответ — файл трогали, ставить его
-нельзя.
+`Signature and comment signature verified` means we built the archive and it
+has not changed since. Any other answer means the file was altered: do not
+install it.
 
-Контрольная сумма — в файле `.sha256` рядом с архивом:
+The checksum is in the `.sha256` file next to the archive:
 
 ```bash
-shasum -a 256 -c threadsai-client-<версия>.zip.sha256
+shasum -a 256 -c threadsai-client-<version>.zip.sha256
 ```
 
-## Что в каждом релизе
+## What each release contains
 
-| Файл | Что это |
+| File | What it is |
 |---|---|
-| `threadsai-client-<версия>.zip` | сам продукт |
-| `...zip.minisig` | подпись |
-| `...zip.sha256` | контрольная сумма |
+| `threadsai-client-<version>.zip` | the product |
+| `...zip.minisig` | the signature |
+| `...zip.sha256` | the checksum |
 
-Файлы «Source code», которые GitHub добавляет автоматически, — это
-содержимое **этого** репозитория, то есть один лишь данный README.
-Исходного кода продукта в них нет.
+The "Source code" files GitHub adds automatically are the contents of **this**
+repository, that is, only this README. They do not contain the product's
+source code.
 
-## Поддержка
+## Support
 
-Вопросы и доступ — [@GeorgeTalksMagic](https://t.me/GeorgeTalksMagic).
+Questions and access: [@GeorgeTalksMagic](https://t.me/GeorgeTalksMagic).
